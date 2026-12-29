@@ -40,3 +40,29 @@ location or path; 422: inspect the documented body; 429: quota. If a read works 
 write fails, inspect the write scope rather than replacing the token blindly.
 For a destructive or externally visible action use the user's task scope to determine
 whether execution is authorized; the dry-run flag is a planning mechanism, not approval.
+
+## Versions, tokens and the official MCP server (Dec 2026)
+
+- The catalog holds three namespaces from the official repository: original (`DOMAIN`,
+  mostly Version 2021-07-28), `v3/DOMAIN` and `v4/DOMAIN` (Version headers `v3`/`v4`).
+  New products appear in v3/v4 only: projects, ticketing, self-healing, performance-ai,
+  clientportal-ai (AI Studio), events-management, reputation, social-listening, wallet,
+  files, notes, chat-widget, countdown-timer. Emails and Email ISV were removed from v4
+  upstream; use the original or v3 namespace for them.
+- Private Integration Tokens now look like `pit-us-<uuid>` (region prefix). The hub
+  treats the token as opaque; do not validate or truncate it by pattern.
+- A new Private Integration offers about 217 scopes, including workflows.write/publish/
+  delete/logs, projects/*, recurring-tasks.*, voices.*, chat-widget.*, sociallistening/*,
+  prompt-optimizer.*, events-management/*, reputation/review-requests.*, emails/campaigns,
+  stats and templates, blogs/*, pipelines.create, saas/location.* and wallet.readonly.
+  Request only the scopes the task needs.
+- Some APIs are gated per sub-account rather than by scope: Workflows API (Labs switch,
+  403 WORKFLOW_API_NOT_ENABLED_FOR_LOCATION), Projects (422 when Tasks Kanban is
+  disabled), wallet (404 "No wallet found" on a location; it is an agency wallet).
+- Official MCP server (LeadConnector MCP, OAuth, choose sub-accounts at sign-in):
+  Claude `https://services.leadconnectorhq.com/mcp/anthropic/v2`, OpenAI clients
+  `https://services.leadconnectorhq.com/mcp/openai/v2/`, Cursor
+  `https://services.leadconnectorhq.com/mcp/cursor/v2`. It is a curated operation set
+  over OAuth; this hub's MCP covers the full documented catalog with a PIT, dry-run
+  plans and dashboard links. Both can be connected at once; prefer the hub for anything
+  the official catalog lacks and for headless agents without an OAuth browser step.

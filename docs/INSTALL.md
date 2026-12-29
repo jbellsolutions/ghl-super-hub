@@ -49,7 +49,7 @@ A new agent session or MCP reconnect may be required. Discover the namespaced
 
 Hermes setup uses its stable skills directory and `mcp_servers` configuration,
 rather than requiring portable `plugin.json` support in an older Hermes release.
-It installs all nine skills under `${HERMES_HOME:-~/.hermes}/skills`, merges one
+It installs all eleven skills under `${HERMES_HOME:-~/.hermes}/skills`, merges one
 `ghl-super-hub` server into `config.yaml`, and saves a private configuration backup.
 Other servers, model settings and plugin enablement are preserved. YAML comments
 may be reformatted; the original remains in the backup. Only installer-owned skills

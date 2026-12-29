@@ -4,11 +4,22 @@ from .knowledge import DATA
 
 METHODS={'get','post','put','patch','delete','head','options'}
 
+def version_domain(file):
+    """Namespace versioned folders (v3, v4, ...) as vN/DOMAIN; root files keep their bare domain."""
+    folder=file.parent.name
+    if len(folder)>1 and folder[0]=='v' and folder[1:].isdigit():
+        return folder+'/'+file.stem.removesuffix('-'+folder)
+    return file.stem
+
+def api_version(domain):
+    head=domain.split('/',1)[0]
+    return head if '/' in domain else 'root'
+
 def build():
     operations=[]
     for file in sorted((DATA/'upstream'/'apps').rglob('*.json')):
         spec=json.loads(file.read_text())
-        domain=('v3/'+file.stem.removesuffix('-v3')) if file.parent.name=='v3' else file.stem
+        domain=version_domain(file)
         for path, item in spec.get('paths',{}).items():
             for method, op in item.items():
                 if method not in METHODS: continue

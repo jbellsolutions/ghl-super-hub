@@ -8,11 +8,22 @@ Read the relevant action/trigger article from the local corpus before configurin
 
 ## API boundary
 
-`ghl hub operations --domain workflows` exposes workflow listing. Enrollment/removal
-operations are in contacts: search `ghl hub operations "workflow"`. Enrollment starts
-an existing automation; it does not create its graph. Imported `--experimental`
-commands use an unofficial full-login Firebase client and are excluded from hub MCP.
-Use the supported browser path for routine authoring.
+Workflows API (Labs since 18 Dec 2026, every plan): `ghl hub operations --domain v3/workflows`
+(same set under `v4/workflows`) covers search, create, get/replace definition, validate a
+definition, list step types, set status (draft/published), delete, and logs with
+aggregate stats. Turn it on per sub-account in Settings > Labs > "Workflows API & MCP"
+(`ghl hub open labs`); the same switch enables the official LeadConnector MCP workflow
+tools. It can take up to 15 minutes to apply. Without it the API returns 403
+WORKFLOW_API_NOT_ENABLED_FOR_LOCATION; that is not a token or scope problem. Token scopes:
+workflows.readonly, workflows.write, workflows.publish, workflows.delete, workflows.logs.
+
+API procedure: read `step-types`, draft the definition locally, call
+`definition/validate`, create the workflow (draft), reread it, test with a controlled
+contact, then set status to published only within the launch scope. Use logs to triage
+failed steps. Enrollment/removal operations are in contacts: search
+`ghl hub operations "workflow"`. Imported `--experimental` commands use an unofficial
+full-login Firebase client and are excluded from hub MCP. Use the dashboard procedure
+below when the API is off or a step type is missing.
 
 ## Inputs
 

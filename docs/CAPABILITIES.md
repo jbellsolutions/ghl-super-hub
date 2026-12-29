@@ -3,7 +3,7 @@
 Coverage is based on pinned official OpenAPI specs, official help articles and local
 offline tests. All browser procedures are documentation-derived and need target-account
 verification. Unsupported API authoring is routed to the dashboard, not fabricated.
-Versioned API operations retain their own headers and namespace (`v3/DOMAIN`).
+Versioned API operations retain their own headers and namespace (`v3/DOMAIN`, `v4/DOMAIN`).
 
 | Requested capability | Public API surface found | Dashboard work | Procedure |
 | --- | --- | --- | --- |
@@ -22,10 +22,10 @@ Versioned API operations retain their own headers and namespace (`v3/DOMAIN`).
 | Component | Implemented | Verification |
 | --- | --- | --- |
 | CLI / one-command installation | Verified release installer, native Claude Code/Hermes plugins | Clean-home + repeat install; plugin-manager commands stubbed; see installation evidence |
-| API catalog | 1,203 versioned operation entries | Every entry checked against its source path/method |
+| API catalog | 2,735 versioned operation entries (original, v3, v4) | Every entry checked against its source path/method |
 | Generic API executor | JSON, URL-encoded forms, multipart, refs/basic validation | Offline transport/validation tests; no live endpoint sweep |
 | MCP server | Stdio initialization, discovery, execution and retrieval | Protocol/subprocess tests; no actual Hermes session supplied |
-| Hermes skills | Nine with self-contained references | Skill validator passes; installer exercised in temporary destination |
+| Hermes skills | Eleven with self-contained references | Skill validator passes; installer exercised in temporary destination |
 | Orgo connector | Official hosted/stdio MCP configuration guide | No computer/account connected here |
 | Browser procedures | Task-specific steps, verification and recovery | Official-doc-derived; selectors and live flows unverified |
 | Help archive | 798 of 2,928 indexed articles | Partial; host challenge halted remaining ingestion |

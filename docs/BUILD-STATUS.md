@@ -14,11 +14,11 @@ See [installation evidence](evals/2026-10-20-installation.md) for tested cases a
 ## Shipped in this checkout
 
 - Installed and runnable CLI with broad, source-generated API discovery/execution.
-- 1,203 source-backed operation entries: 576 original-version + 627 v3 variants.
+- 2,735 source-backed operation entries: 758 original-version + 1,014 v3 + 963 v4 variants (upstream be811b2, 29 Dec 2026).
 - Public API source archive: 157 files at revision `0af86a4cbd48c66a4071c7e509d1079f9f10ed17`.
 - 798 saved help articles; 2,130 of 2,928 discovered article URLs remain missing.
 - Full-text retrieval over help and official API source documents.
-- Six-tool stdio MCP server and nine portable Hermes-compatible skills.
+- Six-tool stdio MCP server and eleven portable Hermes-compatible skills.
 - Domain-specific dashboard procedures, integration/scale design and acceptance plan.
 - Isolated tenant profiles, removal of hard-coded location fallbacks, inert dotenv
   parsing, fixed API origin, redirect refusal, bounded read retries, and no write replay.
@@ -38,7 +38,7 @@ A clean extraction of the portable bundle was installed in an isolated directory
 its full offline suite passed there as well. CLI execution works from outside the
 checkout. Skill installation was exercised in a temporary destination.
 
-All nine skills pass the skill-creator quick validator. The validator's PyYAML
+All eleven skills pass the skill-creator quick validator. The validator's PyYAML
 requirement was installed only in a temporary tool environment, not added to this
 project's dependencies. Runtime dependencies remain those of the original CLI.
 

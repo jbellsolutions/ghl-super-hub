@@ -1,6 +1,7 @@
 """Dashboard deep links so browser agents open the right page instead of hunting menus.
 
-Routes are HighLevel's known v2 URL patterns, not live-verified per account. White-label
+Routes are HighLevel's v2 URL patterns. The sidebar and Settings routes were read from a live
+sub-account on 29 Dec 2026; per-account verification still applies. White-label
 menus, plan limits and UI releases can differ: always confirm the loaded page, and fall
 back to the menu path when a route redirects or 404s.
 """
@@ -37,16 +38,36 @@ PAGES={
  'reporting':('reporting/reports','Reporting','reporting','ghl-operator'),
  'media':('media-storage','Media Storage','media library','ghl-operator'),
  'settings':('settings/company','Settings > Business Profile','business profile settings','ghl-operator'),
- 'staff':('settings/staff/team','Settings > My Staff','team users permissions','ghl-operator'),
- 'pipelines':('settings/pipelines','Settings > Pipelines','pipelines','ghl-operator'),
+ 'staff':('settings/users','Settings > Users','team users permissions','ghl-operator'),
+ 'pipelines':('settings/pipelines','Settings > Opportunities & Pipelines','pipelines','ghl-operator'),
  'custom_fields':('settings/fields','Settings > Custom Fields','custom fields','ghl-operator'),
  'custom_values':('settings/custom_values','Settings > Custom Values','custom values','ghl-operator'),
  'tags':('settings/tags','Settings > Tags','tags','ghl-operator'),
- 'integrations':('settings/integrations','Settings > Integrations','integrations','ghl-operator'),
+ 'integrations':('settings/lc-integrations','Settings > Integrations','integrations','ghl-operator'),
  'private_integrations':('settings/private-integrations','Settings > Private Integrations','private integrations token','ghl-api'),
- 'phone_numbers':('settings/phone_number','Settings > Phone Numbers','phone numbers','ghl-operator'),
+ 'phone_numbers':('settings/phone_system','Settings > Phone System','phone numbers','ghl-operator'),
  'email_services':('settings/smtp_service','Settings > Email Services','email services dedicated domain','ghl-email'),
- 'domains':('settings/domain','Settings > Domains','domain setup','ghl-sites'),
+ 'domains':('settings/domain','Settings > Domains & URL Redirects','domain setup','ghl-sites'),
+ 'ask_ai':('ask-ai','Ask AI','ask ai copilot','ghl-ai-agents'),
+ 'ai_studio':('vibe','AI Studio','ai studio build website app','ghl-ai-agents'),
+ 'ai_agents':('ai-agents/agent-studio','AI Agents > Managed Agents','managed agents','ghl-ai-agents'),
+ 'ai_plugins':('ai-agents/plugins','AI Agents > Plugins','ai agent plugins','ghl-ai-agents'),
+ 'voice_ai':('ai-agents/voice-ai','AI Agents > Voice AI','voice ai agent','ghl-ai-agents'),
+ 'conversation_ai':('ai-agents/conversation-ai','AI Agents > Conversation AI','conversation ai agent','ghl-ai-agents'),
+ 'knowledge_base':('ai-agents/knowledge-base','AI Agents > Knowledge Base','knowledge base ai','ghl-ai-agents'),
+ 'agent_templates':('ai-agents/agent-templates','AI Agents > Agent Templates','agent templates','ghl-ai-agents'),
+ 'content_ai':('ai-agents/content-ai','AI Agents > Content AI','content ai','ghl-ai-agents'),
+ 'agent_logs':('ai-agents/agent-logs','AI Agents > Agent Logs','ai agent logs','ghl-ai-agents'),
+ 'ai_usage':('ai-agents/ai-usage','AI Agents > AI Usage','ai usage pricing','ghl-ai-agents'),
+ 'client_portal_ai':('memberships/client-portal/client-portal-ai','Memberships > Client Portal','client portal ai builder','ghl-memberships'),
+ 'labs':('settings/labs','Settings > Labs','labs beta features','ghl-operator'),
+ 'audit_logs':('settings/audit/logs','Settings > Audit Logs','audit logs','ghl-operator'),
+ 'whatsapp':('settings/whatsapp','Settings > WhatsApp','whatsapp','ghl-operator'),
+ 'import_data':('settings/import-data','Settings > Import Data','import contacts csv','ghl-operator'),
+ 'scoring':('settings/scoring','Settings > Manage Scoring','lead scoring','ghl-operator'),
+ 'external_tracking':('settings/external-tracking','Settings > External Tracking','external tracking','ghl-operator'),
+ 'billing':('settings/company-billing/billing','Settings > Billing','sub-account billing wallet','ghl-operator'),
+ 'objects':('settings/objects','Settings > Objects','custom objects','ghl-operator'),
 }
 
 def app_origin():
