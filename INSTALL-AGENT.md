@@ -42,7 +42,7 @@ https://github.com/jbellsolutions/ghl-super-hub for the agent I am using.
    An interactive terminal can omit `--non-interactive` and answer setup prompts.
    The installer verifies the release checksum, installs the isolated CLI/runtime,
    configures the agent, and verifies all eight MCP tools. Claude uses its native
-   plugin; Hermes installs nine skills and merges MCP into its existing config
+   plugin; Hermes installs eleven skills and merges MCP into its existing config
    with a private backup. This avoids requiring portable-plugin support. Hermes’s
    Python must already provide PyYAML. Do not retry the old Hermes plugin-manager
    route or force-replace a partial plugin installation. Respect host trust

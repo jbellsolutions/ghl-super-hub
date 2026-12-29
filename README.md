@@ -7,7 +7,7 @@
 ![HighLevel Super Hub overview](docs/assets/overview.png)
 
 A portable operator bundle built from the supplied Lead Gen Jay CLI: API tools,
-MCP, nine agent skills, official documentation search, and dashboard procedures.
+MCP, eleven agent skills, official documentation search, and dashboard procedures.
 Hermes runs the agent; Orgo provides its computer. A separate agent service is not
 required to use this bundle.
 
@@ -37,7 +37,7 @@ Start a new agent session if needed. To change the connection later:
 ~/.local/bin/ghl hub connect
 ```
 
-Hermes setup installs nine skills and merges its MCP server into the active
+Hermes setup installs eleven skills and merges its MCP server into the active
 `HERMES_HOME/config.yaml`, backing up existing configuration. It discovers Orgo’s
 `/opt/hermes/.venv/bin/hermes` even when absent from PATH, and accepts protected
 credentials files without requiring execute permission. It uses Hermes’s existing
@@ -53,14 +53,22 @@ Separate tenants use protected files: `ghl --env-file /secure/tenant.env ...`.
 ## Included
 
 - The inherited CRM convenience commands, plus `ghl hub` for broad API discovery.
-- **1,203 documented operations:** 576 original-version and 627 v3 operations,
-  namespaced separately, generated from pinned official OpenAPI sources.
+- **2,735 documented operations:** 758 original-version, 1,014 v3 and 963 v4
+  operations, namespaced separately (`DOMAIN`, `v3/DOMAIN`, `v4/DOMAIN`), generated from
+  official OpenAPI sources pinned on 29 Dec 2026. New since 2.4: Workflows API
+  (create, validate, publish, logs), Projects and tasks, Help desk tickets, Managed
+  Agents, AI Studio builder API, Self Healing, prompt optimizer, reputation, social
+  listening, events, wallet, notes and files.
 - Schema inspection, required-input validation, dry-run plans and explicit execution.
   JSON bodies, URL-encoded forms and multipart file uploads are supported.
 - Eight stdio MCP tools: API discovery/execution, documentation retrieval, a live
-  connection check (`ghl_whoami`) and dashboard deep links (`ghl_dashboard`).
-- Nine portable skills covering routing, APIs, browser use, workflows, sites,
-  email campaigns, affiliates, community memberships and courses.
+  connection check (`ghl_whoami`) and dashboard deep links (`ghl_dashboard`), including
+  Ask AI, AI Studio, AI Agents, Labs and the live-read Settings routes.
+- Works next to HighLevel's official LeadConnector MCP server (OAuth); see
+  `skills/ghl-api/references/guide.md` for when to use which.
+- Eleven portable skills covering routing, APIs, browser use, workflows, sites,
+  email campaigns, affiliates, community memberships, courses, HighLevel AI agents
+  (with what is included vs billed) and projects/tasks/help desk.
 - Local full-text search over saved help articles and official API source files.
 - Integration/scale design and a concrete live acceptance checklist.
 
@@ -74,8 +82,10 @@ retained, but their binary assets and video transcripts are not archived.
 
 All official API source files in the selected upstream paths are saved at a pinned
 revision. That does not imply every endpoint accepts a PIT or every account has every
-feature. No GHL credentials, logged-in browser or Orgo computer were supplied, so live
-account permissions, browser procedures and production workflows remain unverified.
+feature. Version 2.5 was checked read-only against one live trial sub-account (token
+connection, Voice AI, Managed Agents and reputation reads, Labs and Workflows API gating,
+sidebar and Settings routes). Writes, browser builder procedures and production
+workflows remain unverified.
 OAuth refresh, a hosted webhook receiver, durable queues and fleet orchestration are
 specified in the integration design, not implemented services.
 

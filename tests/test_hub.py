@@ -143,4 +143,28 @@ class DashboardAndConnection(unittest.TestCase):
         with patch('ghl_hub.transport.requests.request',return_value=response(403)):
             result=whoami();self.assertFalse(result['connected']);self.assertIn('scope',result['hint'])
 
+class December2026Update(unittest.TestCase):
+    def test_versioned_folders_are_namespaced(self):
+        from pathlib import Path as P
+        from ghl_hub.catalog import version_domain, all_operations
+        self.assertEqual(version_domain(P('apps/v4/projects-v4.json')),'v4/projects')
+        self.assertEqual(version_domain(P('apps/v3/voice-ai-v3.json')),'v3/voice-ai')
+        self.assertEqual(version_domain(P('apps/contacts.json')),'contacts')
+        domains={o['domain'] for o in all_operations()}
+        for d in ('v3/projects','v4/agent-studio','v3/workflows','v3/ticketing','v3/self-healing','v3/clientportal-ai'):
+            self.assertIn(d,domains)
+        self.assertTrue(any(o['domain']=='v3/workflows' and o['path']=='/workflows/definition/validate' for o in all_operations()))
+    @patch.dict(os.environ,{'GHL_API_KEY':'pit-us-00000000-0000-0000-0000-000000000000','GHL_LOCATION_ID':'loc1'},clear=True)
+    def test_region_prefixed_pit_is_accepted(self):
+        from ghl_hub.cli import whoami
+        with patch('ghl_hub.transport.requests.request',return_value=response(200,{'location':{'id':'loc1','name':'Acme'}})) as send:
+            self.assertEqual(whoami()['name'],'Acme')
+            self.assertIn('pit-us-',send.call_args.kwargs['headers']['Authorization'])
+    @patch.dict(os.environ,{'GHL_LOCATION_ID':'loc1'},clear=True)
+    def test_ai_and_labs_pages(self):
+        from ghl_hub import dashboard
+        self.assertTrue(dashboard.page('ai_studio',docs=0)['url'].endswith('/loc1/vibe'))
+        self.assertTrue(dashboard.page('ai_agents',docs=0)['url'].endswith('/loc1/ai-agents/agent-studio'))
+        self.assertTrue(dashboard.page('labs',docs=0)['url'].endswith('/loc1/settings/labs'))
+
 if __name__=='__main__': unittest.main()

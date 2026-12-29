@@ -163,6 +163,6 @@ def refresh_coverage():
     operations_path=DATA/'operations.json'
     operations=json.loads(operations_path.read_text()) if operations_path.exists() else []
     missing=[u for u in urls if u not in archived]
-    report=dict(generated_at=datetime.now(timezone.utc).isoformat(),api_operations=len(operations),api_v2_operations=sum(not o['domain'].startswith('v3/') for o in operations),api_v3_operations=sum(o['domain'].startswith('v3/') for o in operations),api_domains=len({o['domain'] for o in operations}),help_discovered=len(urls),help_archived=len(archived),help_missing=len(missing),help_complete=bool(urls) and not missing,live_account_verified=False,missing_urls=missing)
+    report=dict(generated_at=datetime.now(timezone.utc).isoformat(),api_operations=len(operations),api_v2_operations=sum('/' not in o['domain'] for o in operations),api_v3_operations=sum(o['domain'].startswith('v3/') for o in operations),api_v4_operations=sum(o['domain'].startswith('v4/') for o in operations),api_domains=len({o['domain'] for o in operations}),help_discovered=len(urls),help_archived=len(archived),help_missing=len(missing),help_complete=bool(urls) and not missing,live_account_verified=False,missing_urls=missing)
     (DATA/'coverage.json').write_text(json.dumps(report,indent=2))
     return report

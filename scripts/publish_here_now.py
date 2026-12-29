@@ -26,7 +26,7 @@ def main():
     key=os.environ.get('HERENOW_API_KEY','').strip();credential=Path.home()/'.herenow'/'credentials'
     if not key and credential.is_file():key=credential.read_text().strip()
     if key:headers['Authorization']='Bearer '+key
-    body=dict(displayName='HighLevel Super Hub',displayDescription='Give your agent the keys to HighLevel: nine skills, CLI, MCP, API discovery and dashboard playbooks.',files=[dict(path=name,size=p.stat().st_size,hash=hashlib.sha256(p.read_bytes()).hexdigest(),contentType=mimetypes.guess_type(name)[0] or 'application/octet-stream') for name,p in paths.items()])
+    body=dict(displayName='HighLevel Super Hub',displayDescription='Give your agent the keys to HighLevel: eleven skills, CLI, MCP, API discovery and dashboard playbooks.',files=[dict(path=name,size=p.stat().st_size,hash=hashlib.sha256(p.read_bytes()).hexdigest(),contentType=mimetypes.guess_type(name)[0] or 'application/octet-stream') for name,p in paths.items()])
     previous=json.loads(STATE.read_text()) if STATE.exists() else {}
     if args.update:
         if previous.get('claimToken'):body['claimToken']=previous['claimToken']

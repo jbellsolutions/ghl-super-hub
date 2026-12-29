@@ -14,7 +14,7 @@ import tempfile
 import time
 
 OWNER='jbellsolutions/ghl-super-hub'
-SKILLS=('operator','api','browser','workflows','sites','email','affiliates','memberships','courses')
+SKILLS=('operator','api','browser','workflows','sites','email','affiliates','memberships','courses','ai-agents','projects')
 SERVER='ghl-super-hub'
 
 def load_profile(home,load):

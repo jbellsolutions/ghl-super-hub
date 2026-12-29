@@ -1,7 +1,7 @@
 {
   "name": "ghl-super-hub",
-  "version": "2.4.0",
-  "description": "Nine HighLevel skills, API discovery, local documentation and MCP tools for operating GHL.",
+  "version": "2.5.0",
+  "description": "Eleven HighLevel skills, API discovery, local documentation and MCP tools for operating GHL.",
   "author": {
     "name": "jbellsolutions",
     "url": "https://github.com/jbellsolutions"

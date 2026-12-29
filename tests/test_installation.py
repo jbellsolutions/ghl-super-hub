@@ -191,14 +191,14 @@ class HermesCompatibility(unittest.TestCase):
             original={'model':'user-choice','mcp_servers':{'other':{'command':'keep-this'}},'plugins':{'enabled':['other-plugin']}}
             config.write_text(json.dumps(original));credentials=save_credentials('pit-never-serialize','tenant',home/'private.env')
             first=hermes_setup.configure(ROOT,home,credentials,json.loads,json.dumps)
-            self.assertEqual(first['skills'],9);self.assertTrue(first['backup'])
+            self.assertEqual(first['skills'],11);self.assertTrue(first['backup'])
             self.assertEqual(Path(first['backup']).stat().st_mode & 0o777,0o600)
             after=json.loads(config.read_text());self.assertEqual(after['model'],original['model'])
             self.assertEqual(after['mcp_servers']['other'],original['mcp_servers']['other'])
             self.assertEqual(after['plugins'],original['plugins']);self.assertNotIn('pit-never-serialize',config.read_text())
             self.assertEqual(config.stat().st_mode & 0o777,0o600)
             second=hermes_setup.configure(ROOT,home,credentials,json.loads,json.dumps)
-            self.assertIsNone(second['backup']);self.assertEqual(len(list((home/'skills').glob('ghl-*/SKILL.md'))),9)
+            self.assertIsNone(second['backup']);self.assertEqual(len(list((home/'skills').glob('ghl-*/SKILL.md'))),11)
     def test_existing_unmanaged_skill_is_reported_before_changes(self):
         with tempfile.TemporaryDirectory() as directory:
             home=Path(directory);skill=home/'skills/ghl-operator';skill.mkdir(parents=True);(skill/'SKILL.md').write_text('user content')
